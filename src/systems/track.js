@@ -240,11 +240,11 @@ export class Track {
         }
 
         if (passedStart) {
-            if (!this.lastPassed.has('mid')) {
-                return 'wrong-way';
+            // Only count lap if mid checkpoint was passed (prevents cheating)
+            if (this.lastPassed.has('mid')) {
+                this.lap += 1;
+                this.lastPassed.clear();
             }
-            this.lap += 1;
-            this.lastPassed.clear();
             this._lastPos = { x: bx, y: by };
             return 'lap';
         }

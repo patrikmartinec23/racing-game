@@ -5,10 +5,10 @@ export class Car {
         this.vel = 0;
         this.lastValid = { x: x, y: y };
         this.isLocalPlayer = true; // Default to true, can be set to false for other players
-        // tuning (all px/s or px/s^2) - MUCH FASTER for challenging corners!
-        this.maxSpeed = 400; // px/s (much faster!)
-        this.accel = 200; // px/s^2 (even more rocket acceleration!)
-        this.brake = 250; // px/s^2 (strong brakes for tight corners)
+        // tuning (all px/s or px/s^2) - F1-style performance!
+        this.maxSpeed = 300; // px/s (F1 top speed)
+        this.accel = 200; // px/s^2 (rocket acceleration!)
+        this.brake = 500; // px/s^2 (F1-level braking power!)
         this.friction = 0.04;
         this.turnRate = 0.05; // radians per frame at speed
     }
@@ -42,9 +42,13 @@ export class Car {
         );
 
         // steering more effective at higher speeds
+        // Fix reverse steering: when going backwards, invert steering direction
         const speedFactor = Math.min(1, Math.abs(this.vel) / this.maxSpeed);
-        if (input.left) this.angle -= turnRate * speedFactor;
-        if (input.right) this.angle += turnRate * speedFactor;
+        const steeringDirection = this.vel >= 0 ? 1 : -1; // Reverse steering when going backwards
+        if (input.left)
+            this.angle -= turnRate * speedFactor * steeringDirection;
+        if (input.right)
+            this.angle += turnRate * speedFactor * steeringDirection;
 
         // integrate (dt in seconds, vel in px/s)
         const nx = this.pos.x + Math.cos(this.angle) * this.vel * dt;

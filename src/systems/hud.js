@@ -47,13 +47,11 @@ export class HUD {
     }
 
     update({ speed, lap, lapsToWin, time, state }) {
-        this.speedEl.textContent = `Speed: ${speed.toFixed(0)} / 400`;
+        this.speedEl.textContent = `Speed: ${speed.toFixed(0)} / 300`;
         this.lapEl.textContent = `Lap: ${lap}/${lapsToWin}`;
         this.timeEl.textContent = `Time: ${time.toFixed(2)}`;
         if (state === 'won') {
             this.timeEl.textContent += ' (WIN)';
-        } else if (state === 'lost') {
-            this.timeEl.textContent += ' (LOSE)';
         }
     }
 }

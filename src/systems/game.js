@@ -57,8 +57,7 @@ export class Game {
             if (this.state === 'playing') {
                 this.car.update(this.input, this.track, dtSec);
                 const lapResult = this.track.updateLapLogic(this.car);
-                if (lapResult === 'wrong-way') this.state = 'lost';
-                else if (lapResult === 'lap') {
+                if (lapResult === 'lap') {
                     // Send lap update to multiplayer
                     this.multiplayer.sendLapUpdate(this.track.lap);
                     if (this.track.lap >= this.lapsToWin) this.state = 'won';
@@ -85,7 +84,7 @@ export class Game {
         // HUD
         const elapsed = (ts - this.timeStart) / 1000;
         this.hud.update({
-            speed: Math.abs(this.car.vel) * 60, // pixels/s
+            speed: Math.abs(this.car.vel), // Direct velocity value (already in px/s)
             lap: this.track.lap,
             lapsToWin: this.lapsToWin,
             time: elapsed,
@@ -116,7 +115,7 @@ export class Game {
         ctx.restore();
 
         // overlay HUD messages
-        if (this.state === 'won' || this.state === 'lost') {
+        if (this.state === 'won') {
             ctx.save();
             ctx.fillStyle = 'rgba(0,0,0,0.5)';
             ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
@@ -124,7 +123,7 @@ export class Game {
             ctx.font = '20px monospace';
             ctx.textAlign = 'center';
             ctx.fillText(
-                this.state === 'won' ? 'You Win!' : 'You Lose!',
+                'You Win!',
                 this.canvas.width / 2,
                 this.canvas.height / 2
             );
