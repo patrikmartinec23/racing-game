@@ -26,7 +26,6 @@ export class Game {
         this.lastTs = performance.now();
         this.accum = 0;
         this.fixedDt = 1000 / 60; // ms
-        this.useScrollingCamera = false; // start single-screen
         this.lastCarUpdate = 0;
 
         this.reset(false);
@@ -44,7 +43,8 @@ export class Game {
     }
 
     toggleCamera() {
-        this.useScrollingCamera = !this.useScrollingCamera;
+        // Camera is now always locked to follow the car
+        // This method is kept for compatibility but does nothing
     }
 
     update(ts) {
@@ -73,18 +73,14 @@ export class Game {
             this.lastCarUpdate = ts;
         }
 
-        // camera
-        if (this.useScrollingCamera) {
-            this.camera.follow(
-                this.car.pos.x,
-                this.car.pos.y,
-                this.track.worldWidth,
-                this.track.worldHeight,
-                0.15
-            );
-        } else {
-            this.camera.setView(0, 0, this.canvas.width, this.canvas.height);
-        }
+        // camera - always follow the car
+        this.camera.follow(
+            this.car.pos.x,
+            this.car.pos.y,
+            this.track.worldWidth,
+            this.track.worldHeight,
+            0.15
+        );
 
         // HUD
         const elapsed = (ts - this.timeStart) / 1000;

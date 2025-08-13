@@ -12,7 +12,6 @@ requestAnimationFrame(loop);
 
 window.addEventListener('keydown', (e) => {
     if (e.key.toLowerCase() === 'r') game.reset();
-    if (e.key.toLowerCase() === 'c') game.toggleCamera();
 });
 
 // Touch controls
