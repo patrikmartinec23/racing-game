@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Mini Racer</title>
+        <link rel="stylesheet" href="./styles/style.css" />
+    </head>
+    <body>
+        <div id="ui">
+            <h1>Mini Racer</h1>
+            <div class="info">
+                <div>Arrows/WASD to drive. R to reset. C to toggle camera.</div>
+                <div>Complete 3 laps to win. Go wrong way and you lose!</div>
+            </div>
+            <div id="hud">
+                <span id="speed">Speed: 0</span>
+                <span id="lap">Lap: 0/3</span>
+                <span id="time">Time: 0.00</span>
+            </div>
+        </div>
+        <canvas id="game" width="640" height="360"></canvas>
+        <!-- Mobile controls -->
+        <div id="controls" class="controls" aria-label="Touch Controls">
+            <button id="btn-left" aria-label="Left">◀</button>
+            <button id="btn-right" aria-label="Right">▶</button>
+            <button id="btn-accel" aria-label="Accelerate">GO</button>
+            <button id="btn-brake" aria-label="Brake">BRK</button>
+        </div>
+        <div id="rotate-hint" class="rotate-hint">
+            Rotate device for best experience
+        </div>
+        <script type="module" src="./src/main.js"></script>
+    </body>
+</html>

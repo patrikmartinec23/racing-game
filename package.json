@@ -1,0 +1,14 @@
+{
+  "name": "racing-game",
+  "version": "1.0.0",
+  "description": "Multiplayer browser racing game",
+  "main": "index.html",
+  "scripts": {
+    "start": "cd server && npm start",
+    "server": "cd server && npm install && npm start",
+    "dev": "cd server && npm install && npm run dev"
+  },
+  "keywords": ["racing", "game", "html5", "canvas", "multiplayer"],
+  "author": "",
+  "license": "MIT"
+}
